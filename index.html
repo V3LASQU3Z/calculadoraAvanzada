@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Matemática Avanzada - Resuelve Ecuaciones</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>
+                <i class="fas fa-calculator"></i>
+                CALCULADORA MATEMATICA AVANZADA
+            </h1>
+            <p>ESTA PAGINA WEB RESUELVE ECUACIONES DIFERENCIALES, RAICES DE ECUACIONES E INTERPOLACION</p>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('ecuaciones')">
+                <i class="fas fa-square-root-alt"></i> Raíces de Ecuaciones
+            </button>
+            <button class="tab-btn" onclick="switchTab('diferenciales')">
+                <i class="fas fa-infinity"></i> Ecuaciones Diferenciales
+            </button>
+            <button class="tab-btn" onclick="switchTab('interpolacion')">
+                <i class="fas fa-chart-line"></i> Interpolación
+            </button>
+        </div>
+
+        <!-- TAB 1: RAÍCES DE ECUACIONES -->
+        <div id="ecuaciones" class="tab-content active">
+            <div class="main-grid">
+                <!-- EJEMPLO -->
+                <div class="card example">
+                    <h2><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h2>
+                    <div class="example-data">
+                        <p><strong>Problema Real:</strong> Encontrar la profundidad de agua en un tanque cilíndrico</p>
+                        <p><strong>Ecuación:</strong> x³ - 6x + 2 = 0</p>
+                        <p><strong>Rango:</strong> [0, 3]</p>
+                        <p><strong>Método:</strong> Bisección</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadExampleEcuaciones()">
+                        <i class="fas fa-play"></i> Cargar Ejemplo
+                    </button>
+                </div>
+
+                <!-- RESOLVER -->
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Resolver Ecuación</h2>
+                    <div class="form-group">
+                        <label for="ecuacion">Ecuación (ej: x^3 - 6*x + 2)</label>
+                        <input type="text" id="ecuacion" placeholder="x^3 - 6*x + 2">
+                    </div>
+                    <div class="form-group">
+                        <label for="metodo-ec">Método de Solución</label>
+                        <select id="metodo-ec">
+                            <option value="bisection">Método de Bisección</option>
+                            <option value="newton">Método de Newton-Raphson</option>
+                            <option value="secante">Método de la Secante</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rango-a">Valor de a (límite inferior)</label>
+                        <input type="number" id="rango-a" value="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="rango-b">Valor de b (límite superior)</label>
+                        <input type="number" id="rango-b" value="3" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="tolerancia-ec">Tolerancia (ε)</label>
+                        <input type="number" id="tolerancia-ec" value="0.0001" step="0.00001">
+                    </div>
+                    <button class="btn btn-primary" onclick="resolverEcuacion()">
+                        <i class="fas fa-cog"></i> Resolver
+                    </button>
+                </div>
+            </div>
+            <div id="resultados-ecuaciones" class="results hidden"></div>
+        </div>
+
+        <!-- TAB 2: ECUACIONES DIFERENCIALES -->
+        <div id="diferenciales" class="tab-content">
+            <div class="main-grid">
+                <!-- EJEMPLO -->
+                <div class="card example">
+                    <h2><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h2>
+                    <div class="example-data">
+                        <p><strong>Problema Real:</strong> Crecimiento exponencial de bacterias</p>
+                        <p><strong>EDO:</strong> dy/dx = 0.5y</p>
+                        <p><strong>Condición inicial:</strong> y(0) = 1</p>
+                        <p><strong>Rango:</strong> x ∈ [0, 5]</p>
+                        <p><strong>Método:</strong> Runge-Kutta 4to orden</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadExampleDiferenciales()">
+                        <i class="fas fa-play"></i> Cargar Ejemplo
+                    </button>
+                </div>
+
+                <!-- RESOLVER -->
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Resolver EDO</h2>
+                    <div class="form-group">
+                        <label for="edo">Ecuación Diferencial (dy/dx = ...)</label>
+                        <input type="text" id="edo" placeholder="0.5*y">
+                    </div>
+                    <div class="form-group">
+                        <label for="cond-inicial">Condición Inicial y(x₀)</label>
+                        <input type="number" id="cond-inicial" value="1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="x-inicial">Valor inicial x₀</label>
+                        <input type="number" id="x-inicial" value="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="x-final">Valor final x</label>
+                        <input type="number" id="x-final" value="5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="paso-h">Tamaño del paso (h)</label>
+                        <input type="number" id="paso-h" value="0.1" step="0.01">
+                    </div>
+                    <button class="btn btn-primary" onclick="resolverDiferencial()">
+                        <i class="fas fa-cog"></i> Resolver
+                    </button>
+                </div>
+            </div>
+            <div id="resultados-diferenciales" class="results hidden"></div>
+        </div>
+
+        <!-- TAB 3: INTERPOLACIÓN -->
+        <div id="interpolacion" class="tab-content">
+            <div class="main-grid">
+                <!-- EJEMPLO -->
+                <div class="card example">
+                    <h2><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h2>
+                    <div class="example-data">
+                        <p><strong>Problema Real:</strong> Predicción de temperatura entre mediciones</p>
+                        <p><strong>Puntos:</strong> (0,15), (2,18), (4,22), (6,25), (8,27)</p>
+                        <p><strong>Punto a interpolar:</strong> x = 5</p>
+                        <p><strong>Método:</strong> Lagrange</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadExampleInterpolacion()">
+                        <i class="fas fa-play"></i> Cargar Ejemplo
+                    </button>
+                </div>
+
+                <!-- RESOLVER -->
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Interpolar</h2>
+                    <div class="form-group">
+                        <label for="puntos-data">Puntos (formato: x₁,y₁ x₂,y₂ ...)</label>
+                        <textarea id="puntos-data" rows="4" placeholder="0,15 2,18 4,22 6,25 8,27"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="metodo-int">Método de Interpolación</label>
+                        <select id="metodo-int">
+                            <option value="lagrange">Lagrange</option>
+                            <option value="newton">Newton</option>
+                            <option value="lineal">Interpolación Lineal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="x-interpolar">Valor x a interpolar</label>
+                        <input type="number" id="x-interpolar" value="5" step="0.1">
+                    </div>
+                    <button class="btn btn-primary" onclick="resolverInterpolacion()">
+                        <i class="fas fa-cog"></i> Resolver
+                    </button>
+                </div>
+            </div>
+            <div id="resultados-interpolacion" class="results hidden"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
